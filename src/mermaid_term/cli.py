@@ -149,7 +149,7 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
 def _configure_stdio() -> None:
     # Box-drawing glyphs must survive redirection on Windows, where a piped
     # stdout defaults to the legacy code page.
-    for stream in (sys.stdout, sys.stderr):
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
         reconfigure = getattr(stream, "reconfigure", None)
         if reconfigure is not None:
             reconfigure(encoding="utf-8")
