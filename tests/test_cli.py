@@ -26,6 +26,13 @@ def test_reads_stdin(monkeypatch, capsys):
     assert "Start" in capsys.readouterr().out
 
 
+def test_reads_utf8_pipe(monkeypatch, capsys):
+    data = io.BytesIO(FLOW.replace("Start", "Café").encode())
+    monkeypatch.setattr("sys.stdin", io.TextIOWrapper(data, encoding="cp1252"))
+    assert main([]) == 0
+    assert "Café" in capsys.readouterr().out
+
+
 def test_narrow_width_falls_back(capsys, monkeypatch):
     monkeypatch.setattr("sys.stdin", io.StringIO(
         "flowchart LR\n A[aaaaaaaaaaaaaaaaaaaa] --> B[bbbbbbbbbbbbbbbbbbbb] --> C[cccccccccccccccccccc]\n"
